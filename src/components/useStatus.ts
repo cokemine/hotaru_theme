@@ -28,7 +28,8 @@ export default (props: Props) => {
     else if (data < 1024 * 1024) return (data / 1024).toFixed(0) + 'K';
     else if (data < 1024 * 1024 * 1024) return (data / 1024 / 1024).toFixed(1) + 'M';
     else if (data < 1024 * 1024 * 1024 * 1024) return (data / 1024 / 1024 / 1024).toFixed(2) + 'G';
-    else return (data / 1024 / 1024 / 1024 / 1024).toFixed(2) + 'T';
+    else if (data < 1024 * 1024 * 1024 * 1024 * 1024) return (data / 1024 / 1024 / 1024 / 1024).toFixed(2) + 'T';
+    else return (data / 1024 / 1024 / 1024 / 1024 / 1024).toFixed(2) + 'P';
   });
 
   const expandRowByteConvert = computed(() => (data: number): string => {
@@ -36,7 +37,8 @@ export default (props: Props) => {
     else if (data < 1024 * 1024) return (data / 1024).toFixed(2) + ' KiB';
     else if (data < 1024 * 1024 * 1024) return (data / 1024 / 1024).toFixed(2) + ' MiB';
     else if (data < 1024 * 1024 * 1024 * 1024) return (data / 1024 / 1024 / 1024).toFixed(2) + ' GiB';
-    else return (data / 1024 / 1024 / 1024 / 1024).toFixed(2) + ' TiB';
+    else if (data < 1024 * 1024 * 1024 * 1024 * 1024) return (data / 1024 / 1024 / 1024 / 1024).toFixed(2) + ' TiB';
+    else return (data / 1024 / 1024 / 1024 / 1024 / 1024).toFixed(2) + ' PiB';
   });
 
   return {
